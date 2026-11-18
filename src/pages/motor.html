@@ -619,7 +619,7 @@
 
     <div class="info-panel" id="infoPanel">
       <h4>How this works</h4>
-      <p>Third Party Premium = Base TP rate + Extra Seat Loading (seats above 5) + Extra TPPDL loading (limits above GHC 8,000: GHC 10 per extra 1,000 for private vehicles, motorcycles and motor tricycles/quadricycles; GHC 20 per extra 1,000 for other commercial vehicles).</p>
+      <p>Third Party Premium = Base TP rate + Extra Seat Loading (seats above 5) + Extra TPPDL loading (limits above GHC 8,000: GHC 20 per extra 1,000 for all vehicle types).</p>
       <p>Own Damage = Sum Insured × rate (rate depends on cover type and ICE/EV). Excess Buy Back (only for 100% cover) = 10% of Own Damage for private vehicles, motorcycles and motor tricycles/quadricycles, and 15% for other commercial vehicles.</p>
       <ul>
         <li><strong>Third Party</strong> — Third Party Premium only</li>
@@ -870,8 +870,8 @@
 // type: Private / Commercial | TP: base third party premium
 // RC_ICE/RC_EV: comprehensive rate | RF_ICE/RF_EV: fire & theft rate | ES: extra seat loading rate
 // rateClass (optional): when set to "Private", the vehicle keeps its own type
-// (and its discount cap) but uses the private Excess Buy Back (10%) and the
-// private TPPDL loading (GHC 10 per extra 1,000).
+// (and its discount cap) but uses the private Excess Buy Back (10%).
+// The TPPDL loading is a flat 2% (GHC 20 per extra 1,000) for all vehicles.
 const VT_DATA = {
   "Private Individual":        { type:"Private",    TP:557,  RC_ICE:0.0500, RC_EV:0.0625, RF_ICE:0.0100, RF_EV:0.0125, ES:15.00 },
   "Private Corporate":         { type:"Commercial",  TP:557,  RC_ICE:0.0600, RC_EV:0.0750, RF_ICE:0.0150, RF_EV:0.0188, ES:15.00 },
@@ -916,7 +916,7 @@ const VT_GROUPS = [
 const $ = id => document.getElementById(id);
 const parseNum = v => parseFloat(String(v).replace(/,/g,'')) || 0;
 
-// True when a vehicle should use the private EBB (10%) and TPPDL loading (GHC 10 per 1,000).
+// True when a vehicle should use the private Excess Buy Back (10%).
 function usesPrivateRates(vt){
   if(!vt) return false;
   return vt.rateClass ? vt.rateClass === "Private" : vt.type === "Private";
@@ -1406,11 +1406,12 @@ $('calcBtn').addEventListener('click', ()=>{
   }
 
   // isPrivate drives the discount cap and the Amplified loading.
-  // privateRates drives the Excess Buy Back and the TPPDL loading, and is also
-  // true for motorcycles and motor tricycles/quadricycles.
+  // privateRates drives the Excess Buy Back only, and is also true for
+  // motorcycles and motor tricycles/quadricycles.
+  // The TPPDL loading is a flat 2% (GHC 20 per extra 1,000) for every vehicle.
   const isPrivate = vt.type === "Private";
   const privateRates = usesPrivateRates(vt);
-  const xPct = privateRates ? 0.01 : 0.02;
+  const xPct = 0.02;
   const ESL = seats > 5 ? (seats - 5) * vt.ES : 0;
   const XTPPDL = (tppdl - 8000) * xPct;
   const TPP = vt.TP + ESL + XTPPDL;
