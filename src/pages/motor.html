@@ -1569,8 +1569,6 @@ const custOverlay = $('custOverlay');
 
 $('downloadBtn').addEventListener('click', ()=>{
   $('custName').value = '';
-  $('custAddress').value = '';
-  $('custContact').value = '';
   $('custErrorMsg').style.display = 'none';
   custOverlay.classList.add('show');
   setTimeout(()=> $('custName').focus(), 50);
