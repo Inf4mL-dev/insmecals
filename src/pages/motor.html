@@ -1533,10 +1533,8 @@ $('calcBtn').addEventListener('click', ()=>{
     const final90 = ODBP + TPP - discountAmt;
     const final100 = ODBP + EBB + TPP - discountAmt;
     const coverLabel = COVER_NAMES[cover];
-    const discNote = hasDiscount ? ` (${D}% discount applied)` : "";
-    packageRows.push({ label: coverLabel, desc: "90% Cover" + discNote, amount: final90 });
-    packageRows.push({ label: coverLabel, desc: "100% Cover" + discNote, amount: final100 });
-  }
+packageRows.push({ label: coverLabel, desc: "90% Cover", amount: final90 });
+packageRows.push({ label: coverLabel, desc: "100% Cover", amount: final100 });
 
   window.lastQuote = {
     vtName, engine, coverLabel: COVER_NAMES[cover], SI, seats, tppdl, packageRows,
